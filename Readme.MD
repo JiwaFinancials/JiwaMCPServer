@@ -74,6 +74,75 @@ dotnet run --project .\JiwaMcpServer\JiwaMcpServer.csproj
 
 The server exposes its MCP endpoint at `/mcp`.
 
+## Deploying to a Server
+
+### Windows (as a Windows Service)
+
+1. Publish the application:
+   ```powershell
+   dotnet publish -c Release -r win-x64 --self-contained true -o C:\Services\JiwaMcpServer
+   ```
+
+2. Copy and edit `appsettings.json` in the publish folder with your settings.
+
+3. Register as a Windows Service:
+   ```powershell
+   sc.exe create JiwaMcpServer binPath="C:\Services\JiwaMcpServer\JiwaMcpServer.exe" start=auto
+   sc.exe start JiwaMcpServer
+   ```
+
+### Linux (as a systemd service)
+
+1. Publish the application:
+   ```bash
+   dotnet publish -c Release -r linux-x64 --self-contained true -o /opt/jiwamcpserver
+   ```
+
+2. Edit `/opt/jiwamcpserver/appsettings.json` with your settings.
+
+3. Create a systemd unit file at `/etc/systemd/system/jiwamcpserver.service`:
+   ```ini
+   [Unit]
+   Description=Jiwa MCP Server
+   After=network.target
+
+   [Service]
+   WorkingDirectory=/opt/jiwamcpserver
+   ExecStart=/opt/jiwamcpserver/JiwaMcpServer
+   Restart=always
+   RestartSec=10
+   Environment=ASPNETCORE_ENVIRONMENT=Production
+   Environment=ASPNETCORE_URLS=http://0.0.0.0:5000
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+4. Enable and start the service:
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable jiwamcpserver
+   sudo systemctl start jiwamcpserver
+   ```
+
+### Behind a Reverse Proxy (nginx / IIS)
+
+When hosting behind a reverse proxy, configure it to forward requests to the MCP endpoint. Example nginx snippet:
+
+```nginx
+location /mcp {
+    proxy_pass         http://localhost:5000/mcp;
+    proxy_http_version 1.1;
+    proxy_set_header   Upgrade $http_upgrade;
+    proxy_set_header   Connection keep-alive;
+    proxy_set_header   Host $host;
+    proxy_cache_bypass $http_upgrade;
+    proxy_buffering    off;
+}
+```
+
+> **Tip:** Disable proxy response buffering (`proxy_buffering off`) to ensure streaming responses are forwarded immediately to the client.
+
 ## HTTP endpoints
 
 | Endpoint | Method | Purpose |
