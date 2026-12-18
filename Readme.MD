@@ -1,6 +1,6 @@
 # Jiwa MCP Server
 
-Jiwa MCP Server is a .NET 10 MCP server for Jiwa Financials. It exposes Jiwa business operations as MCP tools, adds a deterministic tool-routing pipeline for agent scenarios, supports document upload/download and export flows, and can be extended with runtime-loaded plugins.
+Jiwa MCP Server is a .NET 10 [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) for the ERP system [Jiwa](https://jiwa.com.au) . It exposes Jiwa business operations as MCP tools, adds a deterministic tool-routing pipeline for agent scenarios, supports document upload/download and export flows, and can be extended with runtime-loaded plugins.
 
 ## Table of Contents
 
