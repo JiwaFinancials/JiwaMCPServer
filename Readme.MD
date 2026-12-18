@@ -2,6 +2,28 @@
 
 Jiwa MCP Server is a .NET 10 MCP server for Jiwa Financials. It exposes Jiwa business operations as MCP tools, adds a deterministic tool-routing pipeline for agent scenarios, supports document upload/download and export flows, and can be extended with runtime-loaded plugins.
 
+## Table of Contents
+
+- [Projects](#projects)
+- [Features](#features)
+- [Requirements](#requirements)
+- [Configuration](#configuration)
+  - [Core settings](#core-settings)
+  - [Plugin settings](#plugin-settings)
+  - [Local file system settings](#local-file-system-settings)
+  - [Document processing settings](#document-processing-settings)
+- [Running locally](#running-locally)
+- [Deploying to a Server](#deploying-to-a-server)
+  - [Windows (as a Windows Service)](#windows-as-a-windows-service)
+  - [Linux (as a systemd service)](#linux-as-a-systemd-service)
+  - [Behind a Reverse Proxy (nginx / IIS)](#behind-a-reverse-proxy-nginx--iis)
+- [HTTP endpoints](#http-endpoints)
+- [Request notes](#request-notes)
+- [Tool routing](#tool-routing)
+- [Plugins](#plugins)
+- [Testing](#testing)
+- [Notes](#notes)
+
 ## Projects
 
 | Project | Purpose |
